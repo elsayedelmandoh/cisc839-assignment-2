@@ -1,0 +1,25 @@
+# environment
+.env
+.venv/
+venv/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+dist/
+*.egg-info/
+
+# ide
+.vscode/
+.idea/
+
+# data files (large parquet/csv -- download via 00-quickstart.ipynb)
+data/*.parquet
+data/*.csv
+
+# deliverable archives
+docs/02-deliverables/*.zip
+
+# project internals
+docs/.internal/
