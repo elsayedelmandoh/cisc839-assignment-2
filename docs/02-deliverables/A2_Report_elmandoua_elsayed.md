@@ -4,17 +4,6 @@
 
 ---
 
-## table of contents
-
-- [part 1 -- paper review](#part-1----paper-review)
-- [part 2 -- regression analysis for review effort](#part-2----regression-analysis-for-review-effort)
-- [part 3 -- survival analysis design](#part-3----survival-analysis-design)
-- [part 4 -- genai-augmented reanalysis](#part-4----genai-augmented-reanalysis)
-- [bonus -- ai analytical mistake](#bonus----ai-analytical-mistake)
-- [key finding](#key-finding)
-
----
-
 ## part 1 -- paper review
 
 **paper:** *using survival models to estimate user engagement in online experiments* (chandar et al., 2022)
