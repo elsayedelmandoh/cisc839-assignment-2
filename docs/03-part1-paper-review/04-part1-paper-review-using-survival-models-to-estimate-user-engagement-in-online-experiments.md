@@ -17,6 +17,13 @@ the authors designed their survival analysis by casting user churn as a "time-to
 - the survival model is trained on historical data ($d_h$) where the true long-term outcomes are already known
 - once trained, the model is applied to experimental a/b testing data ($d_e$) to predict the survival estimates, which are then used to calculate the average treatment effect (ate) between the control and treatment groups
 
+**validation framework (more detail):**
+- the authors propose a three-stage validation framework to ensure the survival-based metric is trustworthy for real-world decision-making:
+  - stage 1 (historical validation): train the cox model on historical data where both short-term surrogates and long-term outcomes are known. evaluate discrimination (c-index) and calibration (calibration plots)
+  - stage 2 (synthetic validation): simulate a/b tests using the trained model to verify that the survival-based ate can correctly detect known treatment effects. they test both positive and negative control scenarios
+  - stage 3 (online validation): apply the model to real a/b tests and compare survival-based ate against naive retention metrics (7-day retention) in terms of directionality (does the sign match?) and statistical power (can it detect true effects with smaller sample sizes?)
+- this validation approach is critical because it addresses the fundamental challenge: we cannot wait months to observe true long-term outcomes in a/b tests, so we must validate that surrogate-based predictions are reliable proxies
+
 
 q3. what are the two most critical limitations of the study around the design of the regression or survival analysis?
 
