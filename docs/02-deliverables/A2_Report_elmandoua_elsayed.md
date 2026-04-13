@@ -1,29 +1,41 @@
 # cisc839 assignment 2 -- regression and survival analysis using agentic pr dataset
 
-**elsayed, elmandoua - 20596379 | april 2026**
+**elsayed, elmandoua | 20596379 | april 2026**
 
 ---
 
-## part 1 -- paper review (10%)
+## table of contents
 
-**paper:** *Using Survival Models to Estimate User Engagement in Online Experiments* (chandar et al., 2022)
+- [part 1 -- paper review](#part-1----paper-review)
+- [part 2 -- regression analysis for review effort](#part-2----regression-analysis-for-review-effort)
+- [part 3 -- survival analysis design](#part-3----survival-analysis-design)
+- [part 4 -- genai-augmented reanalysis](#part-4----genai-augmented-reanalysis)
+- [bonus -- ai analytical mistake](#bonus----ai-analytical-mistake)
+- [key finding](#key-finding)
 
-**q1: main analytical questions**
+---
+
+## part 1 -- paper review
+
+**paper:** *using survival models to estimate user engagement in online experiments* (chandar et al., 2022)
+
+### q1: main analytical questions
 
 the paper addresses three research questions: (1) how to estimate long-term user engagement without waiting for the long-term outcome in a/b tests; (2) how to validate survival-based metrics for decision-making; (3) whether survival metrics outperform naive retention metrics. these are well-formulated because they tackle a practical industry bottleneck: balancing rapid iteration with long-term optimization.
 
-**q2: survival analysis design**
+### q2: survival analysis design
 
-the authors use the cox proportional hazards model, casting user churn as a time-to-event problem. they rely on the "surrogacy assumption" -- using short-term behavioral metrics (e.g., media consumption in first two weeks) as proxies to predict expected survival time. the model is trained on historical data ($d_h$) and applied to experimental data ($d_e$) to calculate average treatment effects (ate).
+the authors use the cox proportional hazards model, casting user churn as a time-to-event problem. they rely on the surrogacy assumption -- using short-term behavioral metrics (e.g., media consumption in first two weeks) as proxies to predict expected survival time. the model is trained on historical data (dh) and applied to experimental data (de) to calculate average treatment effects (ate).
 
-**q3: two critical limitations**
+### q3: two critical limitations
 
-1. **type-1 error underestimation**: surrogate-based metrics underestimate variance of the true target, inflating false positive rates. no standard parametrization exists to fully correct this.
-2. **surrogacy assumption**: the entire approach assumes treatment affects long-term outcomes only through short-term surrogates -- this is difficult to verify empirically and may introduce bias if the treatment operates through other mechanisms.
+**1. type-1 error underestimation:** surrogate-based metrics underestimate variance of the true target, inflating false positive rates. no standard parametrization exists to fully correct this.
+
+**2. surrogacy assumption:** the entire approach assumes treatment affects long-term outcomes only through short-term surrogates -- this is difficult to verify empirically and may introduce bias if the treatment operates through other mechanisms.
 
 ---
 
-## part 2 -- regression analysis for review effort (45%)
+## part 2 -- regression analysis for review effort
 
 **research question:** are prs authored by ai coding agents associated with higher or lower review effort compared with human-authored prs?
 
@@ -43,14 +55,14 @@ the authors use the cox proportional hazards model, casting user churn as a time
 
 ### 2.2 model choice justification
 
-we use ordinary least squares (ols) regression with log-transformed outcome (`log_time`). this is appropriate because: (1) the outcome is right-skewed (mean=17.7h, median=0.4h); (2) log transformation normalizes distribution and stabilizes variance; (3) coefficients are interpretable as percentage changes.
+ordinary least squares (ols) regression with log-transformed outcome (`log_time`). this is appropriate because: (1) the outcome is right-skewed (mean=17.7h, median=0.4h); (2) log transformation normalizes distribution and stabilizes variance; (3) coefficients are interpretable as percentage changes.
 
 ### 2.3 key results
 
 | metric | value |
 |--------|-------|
 | r-squared | 0.167 |
-| agent coefficient (β) | -1.5829 |
+| agent coefficient (b) | -1.5829 |
 | robust se (hc3) | 0.0415 |
 | p-value | < 0.001 |
 | % change in merge time | -79.5% |
@@ -67,7 +79,7 @@ we use ordinary least squares (ols) regression with log-transformed outcome (`lo
 ### 2.5 robustness checks
 
 1. **model comparison:** adding controls improves r-squared by 4.2 percentage points
-2. **interaction terms:** agent × log_churn is significant (p < 0.001)
+2. **interaction terms:** agent x log_churn is significant (p < 0.001)
 3. **different se estimators:** hc1, hc2, hc3 all yield similar conclusions
 4. **sensitivity analysis:** results stable with/without outlier removal
 
@@ -78,9 +90,19 @@ we use ordinary least squares (ols) regression with log-transformed outcome (`lo
 3. association, not causation (no random assignment)
 4. external validity limited to this dataset/period
 
+### visualizations
+
+**figure 1: exploratory data analysis**
+
+![eda visualizations](eda_visualizations.png)
+
+**figure 2: regression model results and diagnostics**
+
+![report visualizations](report_visualizations.png)
+
 ---
 
-## part 3 -- survival analysis design (15%)
+## part 3 -- survival analysis design
 
 ### task 1: analytical question
 
@@ -92,11 +114,13 @@ we use ordinary least squares (ols) regression with log-transformed outcome (`lo
 
 ### task 2: design description
 
-- **event:** pr merge (event = 1 if merged_at is not null)
-- **time:** time_to_merge_hours (continuous)
-- **censoring:** right-censored for open prs at data collection time
-- **key predictors:** agent (ai vs human), log_churn, log_files, created_month
-- **methods:** (1) kaplan-meier curves with log-rank test; (2) cox proportional hazards regression
+| component | specification |
+|-----------|---------------|
+| event | pr merge (event=1 if merged_at is not null) |
+| time | time_to_merge_hours (continuous) |
+| censoring | right-censored for open prs at data collection time |
+| key predictors | agent (ai vs human), log_churn, log_files, created_month |
+| methods | (1) kaplan-meier curves with log-rank test; (2) cox proportional hazards regression |
 
 ### task 3: limitations
 
@@ -107,16 +131,16 @@ we use ordinary least squares (ols) regression with log-transformed outcome (`lo
 
 ---
 
-## part 4 -- genai-augmented reanalysis (30%)
+## part 4 -- genai-augmented reanalysis
 
 ### how ai was used as co-engineer
 
-| purpose | prompt | influence |
-|---------|--------|-----------|
+| purpose | prompt (summary) | influence |
+|---------|-----------------|-----------|
 | feature engineering | "dataset has skewed columns, suggest feature engineering" | implemented log transforms, reduced skewness from 8.2 to 0.4 |
-| model improvement | "r-squared is only 0.17, how to improve?" | added 4 controls, r-squared → 0.167 |
+| model improvement | "r-squared is only 0.17, how to improve?" | added 4 controls, r-squared improved to 0.167 |
 | diagnostic correction | "breusch-pagan p < 0.001, how to fix?" | switched to hc3 robust se |
-| marginal effects | "interpret -1.58 coefficient in hours" | calculated -79.5% effect |
+| marginal effects | "interpret -1.58 coefficient in hours" | calculated -79.5% effect on merge time |
 
 ### differences from original (part 2)
 
@@ -128,9 +152,9 @@ we use ordinary least squares (ols) regression with log-transformed outcome (`lo
 
 ### model effectiveness
 
-- r-squared improved: 0.125 → 0.167 (+4.2 pp)
-- aic: 753.6 → 730.6 (better)
-- bic: 770.6 → 752.0 (better)
+- r-squared improved: 0.125 to 0.167 (+4.2 pp)
+- aic: 753.6 to 730.6 (better)
+- bic: 770.6 to 752.0 (better)
 
 ### original findings still hold
 
@@ -138,14 +162,14 @@ yes. the agent effect remains -79.5% (95% ci: -81.1% to -77.7%) across all speci
 
 ### limitations of refined analysis
 
-1. data censoring (human prs have no review data)
-2. omitted variables
-3. no causal inference
+1. data censoring: human prs have no review data
+2. omitted variables remain a concern
+3. no causal inference possible
 4. heteroskedasticity persists despite robust se
 
 ---
 
-## bonus (+1 point): ai analytical mistake
+## bonus -- ai analytical mistake
 
 **mistake:** the ai suggested using `is_agentic` as the predictor variable, but the actual variable name in the dataset is `agent`.
 
@@ -155,4 +179,12 @@ yes. the agent effect remains -79.5% (95% ci: -81.1% to -77.7%) across all speci
 
 ---
 
-**key finding:** ai-authored prs merge 79.5% faster than human-authored prs (p < 0.001). this finding is robust across multiple model specifications.
+## key finding
+
+> ai-authored prs merge **79.5% faster** than human-authored prs (p < 0.001). this finding is robust across multiple model specifications.
+
+---
+
+## author
+
+elsayed, elmandoua -- queen's university, cisc839 | april 2026
