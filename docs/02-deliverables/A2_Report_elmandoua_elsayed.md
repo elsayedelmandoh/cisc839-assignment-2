@@ -79,7 +79,7 @@ ordinary least squares (ols) regression with log-transformed outcome (`log_time`
 3. association, not causation (no random assignment)
 4. external validity limited to this dataset/period
 
-### visualizations
+### 2.7 visualizations
 
 **figure 1: exploratory data analysis**
 
