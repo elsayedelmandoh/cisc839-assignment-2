@@ -74,11 +74,21 @@ ordinary least squares (ols) regression with log-transformed outcome (`log_time`
 figure 7: distribution of pr time-to-merge (raw vs. log-transformed)    
 log transform reduces skew and makes the outcome model-ready.
 
-### 2.3 key results
+### 2.3 non-parametric baseline
+
+before regression, we use mann-whitney u test as a non-parametric baseline:
+- sample sizes: ai=22,559, human=5,081
+- u statistic: 23,994,678
+- p-value: < 0.001
+- effect size (rank-biserial r): 0.581
+- interpretation: ai prs merge significantly faster than human prs
+
+### 2.4 key regression results
 
 | metric | value |
 |--------|-------|
 | r-squared | 0.167 |
+| f-statistic | 503.14 |
 | agent coefficient (b) | -1.5829 |
 | robust se (hc3) | 0.0415 |
 | p-value | < 0.001 |
@@ -87,9 +97,14 @@ log transform reduces skew and makes the outcome model-ready.
 
 **interpretation:** ai-authored prs merge 79.5% faster than human-authored prs. the 95% ci indicates we are confident the true effect lies between 77.7% and 81.1% faster.
 
-### 2.4 model diagnostics
+### 2.5 model diagnostics
 
 - **vif:** all values < 5, indicating no multicollinearity
+  - agent: 2.71
+  - log_churn: 3.75
+  - log_files: 2.66
+  - created_month: 1.69
+  - day_of_week: 1.01
 - **breusch-pagan test:** p < 0.001 (heteroskedasticity detected)
 - **solution:** using hc3 robust standard errors addresses this
 
@@ -97,7 +112,7 @@ log transform reduces skew and makes the outcome model-ready.
 figure 8: residual diagnostic plots for robust ols model (`log_time ~ agent + controls`)     
 fit is acceptable with mild heteroscedasticity, so hc3 robust se is used.
 
-### 2.5 robustness checks
+### 2.6 robustness checks
 
 1. **model comparison:** adding controls improves r-squared by 4.2 percentage points
 2. **interaction terms:** agent x log_churn is significant (p < 0.001)
@@ -108,7 +123,7 @@ fit is acceptable with mild heteroscedasticity, so hc3 robust se is used.
 figure 9: robust ols coefficient plot (95% ci) -- determinants of pr time-to-merge   
 ai prs merge faster, while larger prs take longer.
 
-### 2.6 limitations
+### 2.7 limitations
 
 1. human prs have no review data (censoring issue)
 2. omitted variables (reviewer expertise, pr complexity)
