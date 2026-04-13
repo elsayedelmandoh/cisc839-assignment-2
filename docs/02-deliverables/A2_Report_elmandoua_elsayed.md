@@ -42,37 +42,37 @@ the authors use the cox proportional hazards model, casting user churn as a time
 | created_month | categorical | one-hot encoded (11 dummies) |
 | day_of_week | numeric | 0-6 |
 
-![figure_1_merge_time_distribution](../08-results/figure_1_merge_time_distribution.png)   
+<p align="center"><img src="../08-results/figure_1_merge_time_distribution.png" alt="figure_1_merge_time_distribution" width="72%"></p>
 figure 1: distribution of merge time by author type   
-the histogram compares `time_to_merge_hours` for ai-authored and human-authored prs (trimmed to `< 50` hours for readability). the two distributions differ in shape and concentration, suggesting author type is associated with different merge-time patterns.
+ai-authored and human-authored prs show clearly different merge-time shapes.
 
-![figure_2_log_churn_distribution](../08-results/figure_2_log_churn_distribution.png)   
-figure 3: distribution of pr size (log churn)   
-the `log_churn` distribution is substantially more stable than raw churn and appears suitable as a log-transformed size control in regression.
+<p align="center"><img src="../08-results/figure_2_log_churn_distribution.png" alt="figure_2_log_churn_distribution" width="72%"></p>
+figure 2: distribution of pr size (log churn)   
+log churn is stable and works as a size control.
 
-![figure_3_merge_time_by_month](../08-results/figure_3_merge_time_by_month.png)     
-figure 4: average merge time by month   
-average merge time changes across months, indicating calendar effects and supporting the inclusion of month fixed effects in downstream models.
+<p align="center"><img src="../08-results/figure_3_merge_time_by_month.png" alt="figure_3_merge_time_by_month" width="72%"></p>
+figure 3: average merge time by month   
+merge time changes by month, so month controls are needed.
 
-![figure_4_coefficients](../08-results/figure_4_coefficients.png)   
-figure 6: regression coefficients with robust confidence intervals    
-this coefficient plot shows robust ols estimates (`hc3`) for key predictors (`agent`, `log_churn`, `log_files`, `day_of_week`) with 95% confidence intervals, highlighting effect direction and uncertainty.
+<p align="center"><img src="../08-results/figure_4_coefficients.png" alt="figure_4_coefficients" width="72%"></p>
+figure 4: regression coefficients with robust confidence intervals    
+coefficients with 95% ci show effect direction and precision.
 
-![figure_5_model_comparison](../08-results/figure_5_model_comparison.png)
-figure 7: model comparison by r-squared    
-r-squared values across model specifications show how adding controls improves explanatory power relative to the agent-only baseline.
+<p align="center"><img src="../08-results/figure_5_model_comparison.png" alt="figure_5_model_comparison" width="72%"></p>
+figure 5: model comparison by r-squared    
+adding controls increases r-squared versus the baseline model.
 
-![figure_6_ai_effect](../08-results/figure_6_ai_effect.png)
-figure 8: ai author effect size on merge time     
-the effect-size chart summarizes the estimated ai-author association with merge time as a large negative percent change with a tight 95% confidence interval.
+<p align="center"><img src="../08-results/figure_6_ai_effect.png" alt="figure_6_ai_effect" width="72%"></p>
+figure 6: ai author effect size on merge time     
+the ai effect is strongly negative with a tight confidence interval.
 
 ### 2.2 model choice justification
 
 ordinary least squares (ols) regression with log-transformed outcome (`log_time`). this is appropriate because: (1) the outcome is right-skewed (mean=17.7h, median=0.4h); (2) log transformation normalizes distribution and stabilizes variance; (3) coefficients are interpretable as percentage changes.
 
-![figure_7_distribution_check](../08-results/figure_7_distribution_check.png)   
-figure 9: distribution of pr time-to-merge (raw vs. log-transformed)    
-shows that raw merge time is highly right-skewed, while log transformation makes the distribution more balanced and model-friendly. this supports using log-transformed merge time as the regression outcome.
+<p align="center"><img src="../08-results/figure_7_distribution_check.png" alt="figure_7_distribution_check" width="72%"></p>
+figure 7: distribution of pr time-to-merge (raw vs. log-transformed)    
+log transform reduces skew and makes the outcome model-ready.
 
 ### 2.3 key results
 
@@ -93,9 +93,9 @@ shows that raw merge time is highly right-skewed, while log transformation makes
 - **breusch-pagan test:** p < 0.001 (heteroskedasticity detected)
 - **solution:** using hc3 robust standard errors addresses this
 
-![figure_8_diagnostics](../08-results/figure_8_diagnostics.png)     
-figure 10: residual diagnostic plots for robust ols model (`log_time ~ agent + controls`)     
-the residual diagnostics show a generally reasonable model fit with mild heteroscedasticity and small tail departures from normality. therefore, inference is based on hc3 robust standard errors, making the reported significance tests more reliable.
+<p align="center"><img src="../08-results/figure_8_diagnostics.png" alt="figure_8_diagnostics" width="72%"></p>
+figure 8: residual diagnostic plots for robust ols model (`log_time ~ agent + controls`)     
+fit is acceptable with mild heteroscedasticity, so hc3 robust se is used.
 
 ### 2.5 robustness checks
 
@@ -104,9 +104,9 @@ the residual diagnostics show a generally reasonable model fit with mild heteros
 3. **different se estimators:** hc1, hc2, hc3 all yield similar conclusions
 4. **sensitivity analysis:** results stable with/without outlier removal
 
-![figure_9_coefficient_plot](../08-results/figure_9_coefficient_plot.png)       
-figure 11: robust ols coefficient plot (95% ci) — determinants of pr time-to-merge   
-the coefficient plot confirms that ai-authored prs are associated with significantly faster merge times, while larger prs (more churn/files) take longer. all main effects are precisely estimated with confidence intervals away from zero.
+<p align="center"><img src="../08-results/figure_9_coefficient_plot.png" alt="figure_9_coefficient_plot" width="72%"></p>
+figure 9: robust ols coefficient plot (95% ci) -- determinants of pr time-to-merge   
+ai prs merge faster, while larger prs take longer.
 
 ### 2.6 limitations
 
