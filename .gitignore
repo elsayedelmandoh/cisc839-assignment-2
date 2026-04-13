@@ -18,8 +18,6 @@ dist/
 data/*.parquet
 data/*.csv
 
-# deliverable archives
-docs/02-deliverables/*.zip
-
 # project internals
 docs/.internal/
+.ruff_cache/

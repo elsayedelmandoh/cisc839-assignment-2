@@ -26,4 +26,12 @@ queen's university, school of computing, 2026.
 
 ## stack
 
-**[5] python 3.12** -- https://www.python.org
+**[5] python 3.12** -- https://www.python.org   
+**[6] jupyter notebook** - https://jupyter.org   
+**[7] pandas** - https://pandas.pydata.org   
+**[8] numpy** - https://numpy.org   
+**[9] scikit-learn** - https://scikit-learn.org   
+**[10] lifelines** - https://lifelines.readthedocs.io   
+**[11] matplotlib** - https://matplotlib.org   
+**[12] seaborn** - https://seaborn.pydata.org   
+**[13] huggingface_hub** - https://huggingface.co/docs/hub   
