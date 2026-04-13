@@ -115,15 +115,28 @@ fit is acceptable with mild heteroscedasticity, so hc3 robust se is used.
 ### 2.6 robustness checks
 
 1. **model comparison:** adding controls improves r-squared by 4.2 percentage points
-2. **interaction terms:** agent x log_churn is significant (p < 0.001)
-3. **different se estimators:** hc1, hc2, hc3 all yield similar conclusions
-4. **sensitivity analysis:** results stable with/without outlier removal
+
+| model | r-squared | aic | bic |
+|-------|-----------|-----|-----|
+| simple (agent only) | 0.125 | 99772.5 | 99789.0 |
+| full (with controls) | 0.167 | 98422.4 | 98521.1 |
+
+2. **robust se comparison:** hc1, hc2, hc3 all yield consistent conclusions (agent p < 0.001)
+3. **interaction terms:** agent x log_churn significant (p < 0.001), larger prs increase merge time similarly for both groups
+4. **sensitivity analysis:** results stable with/without outlier removal (0.0% change in agent coefficient)
+5. **subgroup analysis:** within ai prs, log_churn coefficient = 0.120; within human prs, log_churn coefficient nearly zero (limited variation)
+
+### 2.7 practical interpretation
+
+- average merge time (ai prs): 12.8 hours (0.5 days)
+- average merge time (human prs): 63.5 hours (2.6 days)
+- predicted time saved with ai (median-size pr): 13.9 hours (0.6 days)
 
 <p align="center"><img src="../08-results/figure_9_coefficient_plot.png" alt="figure_9_coefficient_plot" width="72%"></p>
 figure 9: robust ols coefficient plot (95% ci) -- determinants of pr time-to-merge   
 ai prs merge faster, while larger prs take longer.
 
-### 2.7 limitations
+### 2.8 limitations
 
 1. human prs have no review data (censoring issue)
 2. omitted variables (reviewer expertise, pr complexity)
