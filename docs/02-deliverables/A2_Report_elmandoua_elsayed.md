@@ -43,45 +43,44 @@ the authors use the cox proportional hazards model, casting user churn as a time
 | day_of_week | numeric | 0-6 |
 
 ![figure_1_merge_time_distribution](../08-results/figure_1_merge_time_distribution.png)   
-Figure 1: Distribution of merge time by author type   
-The histogram compares `time_to_merge_hours` for AI-authored and human-authored PRs (trimmed to `< 50` hours for readability). The two distributions differ in shape and concentration, suggesting author type is associated with different merge-time patterns.
+figure 1: distribution of merge time by author type   
+the histogram compares `time_to_merge_hours` for ai-authored and human-authored prs (trimmed to `< 50` hours for readability). the two distributions differ in shape and concentration, suggesting author type is associated with different merge-time patterns.
 
 ![figure_2_merge_time_boxplot](../08-results/figure_2_merge_time_boxplot.png)      
-Figure 2: Merge time by author type (box plot)   
-The box plot highlights differences in central tendency and spread between `agent=0` and `agent=1`, supporting the idea that review effort behavior differs by author type.
+figure 2: merge time by author type (box plot)   
+the box plot highlights differences in central tendency and spread between `agent=0` and `agent=1`, supporting the idea that review effort behavior differs by author type.
 
 ![figure_3_log_churn_distribution](../08-results/figure_3_log_churn_distribution.png)   
-Figure 3: Distribution of PR size (log churn)   
-The `log_churn` distribution is substantially more stable than raw churn and appears suitable as a log-transformed size control in regression.
+figure 3: distribution of pr size (log churn)   
+the `log_churn` distribution is substantially more stable than raw churn and appears suitable as a log-transformed size control in regression.
 
 ![figure_4_merge_time_by_month](../08-results/figure_4_merge_time_by_month.png)     
-Figure 4: Average merge time by month   
-Average merge time changes across months, indicating calendar effects and supporting the inclusion of month fixed effects in downstream models.
+figure 4: average merge time by month   
+average merge time changes across months, indicating calendar effects and supporting the inclusion of month fixed effects in downstream models.
 
 ![figure_5_merge_time_distribution](../08-results/figure_5_merge_time_distribution.png)   
-Figure 5: Distribution of merge time by author type   
-This histogram compares merge times for AI-authored and human-authored PRs (limited to `< 50` hours). The groups show different distributional shapes, indicating systematic differences beyond a simple mean gap.
+figure 5: distribution of merge time by author type   
+this histogram compares merge times for ai-authored and human-authored prs (limited to `< 50` hours). the groups show different distributional shapes, indicating systematic differences beyond a simple mean gap.
 
 ![figure_6_coefficients](../08-results/figure_6_coefficients.png)   
-Figure 6: Regression coefficients with robust confidence intervals    
-This coefficient plot shows robust OLS estimates (`HC3`) for key predictors (`agent`, `log_churn`, `log_files`, `day_of_week`) with 95% confidence intervals, highlighting effect direction and uncertainty.
+figure 6: regression coefficients with robust confidence intervals    
+this coefficient plot shows robust ols estimates (`hc3`) for key predictors (`agent`, `log_churn`, `log_files`, `day_of_week`) with 95% confidence intervals, highlighting effect direction and uncertainty.
 
 ![figure_7_model_comparison](../08-results/figure_7_model_comparison.png)
-Figure 7: Model comparison by R-squared    
-R-squared values across model specifications show how adding controls improves explanatory power relative to the agent-only baseline.
+figure 7: model comparison by r-squared    
+r-squared values across model specifications show how adding controls improves explanatory power relative to the agent-only baseline.
 
 ![figure_8_ai_effect](../08-results/figure_8_ai_effect.png)
-Figure 8: AI author effect size on merge time     
-The effect-size chart summarizes the estimated AI-author association with merge time as a large negative percent change with a tight 95% confidence interval.
-
+figure 8: ai author effect size on merge time     
+the effect-size chart summarizes the estimated ai-author association with merge time as a large negative percent change with a tight 95% confidence interval.
 
 ### 2.2 model choice justification
 
 ordinary least squares (ols) regression with log-transformed outcome (`log_time`). this is appropriate because: (1) the outcome is right-skewed (mean=17.7h, median=0.4h); (2) log transformation normalizes distribution and stabilizes variance; (3) coefficients are interpretable as percentage changes.
 
 ![figure_9_distribution_check](../08-results/figure_9_distribution_check.png)   
-figure 9: Distribution of PR Time-to-Merge (Raw vs. Log-Transformed)    
-shows that raw merge time is highly right-skewed, while log transformation makes the distribution more balanced and model-friendly. This supports using log-transformed merge time as the regression outcome.
+figure 9: distribution of pr time-to-merge (raw vs. log-transformed)    
+shows that raw merge time is highly right-skewed, while log transformation makes the distribution more balanced and model-friendly. this supports using log-transformed merge time as the regression outcome.
 
 ### 2.3 key results
 
@@ -103,7 +102,7 @@ shows that raw merge time is highly right-skewed, while log transformation makes
 - **solution:** using hc3 robust standard errors addresses this
 
 ![figure_10_diagnostics](../08-results/figure_10_diagnostics.png)     
-figure-10: residual diagnostic plots for robust ols model (`log_time ~ agent + controls`)     
+figure 10: residual diagnostic plots for robust ols model (`log_time ~ agent + controls`)     
 the residual diagnostics show a generally reasonable model fit with mild heteroscedasticity and small tail departures from normality. therefore, inference is based on hc3 robust standard errors, making the reported significance tests more reliable.
 
 ### 2.5 robustness checks
@@ -114,8 +113,8 @@ the residual diagnostics show a generally reasonable model fit with mild heteros
 4. **sensitivity analysis:** results stable with/without outlier removal
 
 ![figure_11_coefficient_plot](../08-results/figure_11_coefficient_plot.png)       
-figure-11: Robust OLS Coefficient Plot (95% CI) — Determinants of PR Time-to-Merge**   
-The coefficient plot confirms that AI-authored PRs are associated with significantly faster merge times, while larger PRs (more churn/files) take longer. All main effects are precisely estimated with confidence intervals away from zero.
+figure 11: robust ols coefficient plot (95% ci) — determinants of pr time-to-merge   
+the coefficient plot confirms that ai-authored prs are associated with significantly faster merge times, while larger prs (more churn/files) take longer. all main effects are precisely estimated with confidence intervals away from zero.
 
 ### 2.6 limitations
 
@@ -206,7 +205,3 @@ yes. the agent effect remains -79.5% (95% ci: -81.1% to -77.7%) across all speci
 > ai-authored prs merge **79.5% faster** than human-authored prs (p < 0.001). this finding is robust across multiple model specifications.
 
 ---
-
-## author
-
-elsayed, elmandoua -- queen's university, cisc839 | april 2026
