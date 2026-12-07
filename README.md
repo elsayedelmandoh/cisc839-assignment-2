@@ -120,8 +120,8 @@ contributions are welcome. to contribute:
 4. push to your fork (`git push origin feature/my-change`).
 5. open a pull request.
 
-## author
+## Author
 
-elsayed elmandoh - nlp engineer
+developed by
 
-* connect on linkedin and x via [linktree](https://linktr.ee/elsayedelmandoh)
+* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
