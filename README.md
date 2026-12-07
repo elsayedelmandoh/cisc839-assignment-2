@@ -1,49 +1,49 @@
-# cisc839-assignment-2 - regression and survival analysis using agentic pr dataset
+# CISC839 Assignment 2 - Regression and Survival Analysis Using Agentic PR Dataset
 
-## table of contents
+## Table of Contents
 
-- [overview](#overview)
-- [key features](#key-features)
-- [setup](#setup)
-- [usage](#usage)
-- [deliverables](#deliverables)
-- [results](#results)
-- [references](#references)
-- [contributing](#contributing)
-- [author](#author)
+- [Overview](#overview)
+- [Key features](#key-features)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Deliverables](#deliverables)
+- [Results](#results)
+- [References](#references)
+- [Contributing](#contributing)
+- [Author](#author)
 
-## overview
+## Overview
 
-this assignment analyzes github pull requests authored by ai coding agents vs human developers using regression and survival analysis techniques.
+This assignment analyzes GitHub pull requests authored by AI coding agents vs human developers using regression and survival analysis techniques.
 
-**key finding:** ai-authored prs merge **79.5% faster** than human-authored prs (p < 0.001, 95% ci: -81.1% to -77.7%)
+**Key finding:** AI-authored PRs merge **79.5% faster** than human-authored PRs (p < 0.001, 95% CI: -81.1% to -77.7%)
 
-the analysis uses the aidev dataset from the msr 2026 mining challenge, containing 27,640 prs with 81.6% ai-authored and 18.4% human-authored.
+The analysis uses the AIDev dataset from the MSR 2026 mining challenge, containing 27,640 PRs with 81.6% AI-authored and 18.4% human-authored.
 
-### key features
+### Key features
 
-- **part 1 (10%):** paper review - review of "using survival models to estimate user engagement in online experiments"
-- **part 2 (45%):** ols regression with log-transformed outcome, robust standard errors (hc3), vif multicollinearity checks, breusch-pagan heteroskedasticity test
-- **part 3 (15%):** survival analysis design (kaplan-meier curves, cox proportional hazards regression)
-- **part 4 (30%):** genai-augmented reanalysis with documented ai prompts and model improvements
-- **bonus (+1):** non-trivial analytical mistake identification (variable naming error)
+- **Part 1 (10%):** Paper review - review of "Using Survival Models to Estimate User Engagement in Online Experiments"
+- **Part 2 (45%):** OLS regression with log-transformed outcome, robust standard errors (HC3), VIF multicollinearity checks, Breusch-Pagan heteroskedasticity test
+- **Part 3 (15%):** Survival analysis design (Kaplan-Meier curves, Cox proportional hazards regression)
+- **Part 4 (30%):** GenAI-augmented reanalysis with documented AI prompts and model improvements
+- **Bonus (+1):** Non-trivial analytical mistake identification (variable naming error)
 
-### setup
+### Setup
 
-#### 0. prerequisites
+#### 0. Prerequisites
 
-- [git](https://git-scm.com/)
-- [anaconda](https://www.anaconda.com/) or miniconda
-- python 3.12
+- [Git](https://git-scm.com/)
+- [Anaconda](https://www.anaconda.com/) or Miniconda
+- Python 3.12
 
-#### 1. clone the repository
+#### 1. Clone the repository
 
 ```bash
 git clone https://github.com/elsayedelmandoh/cisc839-assignment-2
 cd cisc839-assignment-2
 ```
 
-#### 2. create conda environment
+#### 2. Create conda environment
 
 ```bash
 conda create -n dataqueens python=3.12 -y
@@ -51,40 +51,40 @@ conda activate dataqueens
 pip install -r requirements.txt
 ```
 
-#### 3. environment variables
+#### 3. Environment variables
 
-create a `.env` file at the project root (see `.env.example` for required keys):
+Create a `.env` file at the project root (see `.env.example` for required keys):
 
 ```bash
 HF_TOKEN=your_huggingface_token_here
 ```
 
-a huggingface token is required to download the aidev-pop dataset in `00-quickstart.ipynb`.
+A Hugging Face token is required to download the AIDev-pop dataset in `00-quickstart.ipynb`.
 
-### usage
+### Usage
 
-run the notebooks in order:
+Run the notebooks in order:
 
 ```bash
 jupyter notebook
 ```
 
-| notebook | task |
+| Notebook | Task |
 |----------|------|
-| 01-part2-variables-definition.ipynb | define outcome and predictor variables |
-| 02-part2-eda.ipynb | exploratory data analysis + visualizations |
-| 03-part2-model-choice-justification.ipynb | justify ols with log transform |
-| 04-part2-statistical-testing.ipynb | statistical tests (mann-whitney) |
-| 05-part2-hypothesis-and-diagnostics.ipynb | hypothesis testing + diagnostics |
-| 06-part2-additional-controls-and-robustness.ipynb | robustness checks (interaction, se comparison) |
-| 07-part2-results-and-summary.ipynb | results summary + coefficient plot |
-| 08-part3-task-1-propose-an-analytical-question.ipynb | propose survival question |
-| 09-part3-task-2-describe-design-of-the-survival-analysis.ipynb | design survival analysis |
-| 10-part3-task-3-discuss-limitations.ipynb | discuss limitations |
-| 11-part4-genai-augmented-reanalysis.ipynb | document ai prompts and improvements |
-| 12-bonus.ipynb | identify ai analytical mistake (+1 point) |
+| 01-part2-variables-definition.ipynb | Define outcome and predictor variables |
+| 02-part2-eda.ipynb | Exploratory data analysis + visualizations |
+| 03-part2-model-choice-justification.ipynb | Justify OLS with log transform |
+| 04-part2-statistical-testing.ipynb | Statistical tests (Mann-Whitney) |
+| 05-part2-hypothesis-and-diagnostics.ipynb | Hypothesis testing + diagnostics |
+| 06-part2-additional-controls-and-robustness.ipynb | Robustness checks (interaction, SE comparison) |
+| 07-part2-results-and-summary.ipynb | Results summary + coefficient plot |
+| 08-part3-task-1-propose-an-analytical-question.ipynb | Propose survival question |
+| 09-part3-task-2-describe-design-of-the-survival-analysis.ipynb | Design survival analysis |
+| 10-part3-task-3-discuss-limitations.ipynb | Discuss limitations |
+| 11-part4-genai-augmented-reanalysis.ipynb | Document AI prompts and improvements |
+| 12-bonus.ipynb | Identify AI analytical mistake (+1 point) |
 
-### deliverables
+### Deliverables
 
 ```
 - **report pdf:** docs/02-deliverables/A2_Report_elmandoua_elsayed.pdf (4-page, font 11)
@@ -94,28 +94,28 @@ jupyter notebook
     - src/ - source code (settings.py, helper.py)
 ```
 
-### results
+### Results
 
-**regression model:**
-- r-squared: 0.167
-- agent coefficient: -1.5829 (robust se: 0.0415)
-- % change: -79.5% faster merge time (95% ci: -81.1% to -77.7%)
+**Regression model:**
+- R-squared: 0.167
+- Agent coefficient: -1.5829 (robust SE: 0.0415)
+- % change: -79.5% faster merge time (95% CI: -81.1% to -77.7%)
 
-### references
+### References
 
-chandar, p., et al. (2022). using survival models to estimate user engagement in online experiments. www 2022.    
-full references are in [`docs/00-assignment2/01-references.md`](docs/00-assignment2/01-references.md).
+Chandar, P., et al. (2022). Using Survival Models to Estimate User Engagement in Online Experiments. WWW 2022.    
+Full references are in [`docs/00-assignment2/01-references.md`](docs/00-assignment2/01-references.md).
 
-## contributing
+## Contributing
 
-contributions are welcome. to contribute:
+Contributions are welcome. To contribute:
 
-1. fork the repository.
-2. create a branch (`git checkout -b feature/my-change`).
-3. commit with clear messages (`git commit -m 'add some feature'`).
-4. push to your fork (`git push origin feature/my-change`).
-5. open a pull request.
+1. Fork the repository.
+2. Create a branch (`git checkout -b feature/my-change`).
+3. Commit with clear messages (`git commit -m 'add some feature'`).
+4. Push to your fork (`git push origin feature/my-change`).
+5. Open a pull request.
 
 ## Author
 
-elsayed elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
