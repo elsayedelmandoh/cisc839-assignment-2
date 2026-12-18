@@ -106,6 +106,10 @@ jupyter notebook
 Chandar, P., et al. (2022). Using Survival Models to Estimate User Engagement in Online Experiments. WWW 2022.    
 Full references are in [`docs/00-assignment2/01-references.md`](docs/00-assignment2/01-references.md).
 
+## Kaggle Notebook
+
+Kaggle notebook: https://www.kaggle.com/code/elsayedelmandoh/agentic-pr-merge-time-regression-survival - the OLS regression with HC3 robust errors, the diagnostics and the survival analysis, run end to end on Kaggle.
+
 ## Contributing
 
 Contributions are welcome. To contribute:
