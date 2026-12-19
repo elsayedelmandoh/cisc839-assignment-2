@@ -39,7 +39,7 @@ The analysis uses the AIDev dataset from the MSR 2026 mining challenge, containi
 #### 1. Clone the repository
 
 ```bash
-git clone https://github.com/elsayedelmandoh/cisc839-assignment-2
+git clone https://github.com/elsayedelmandoh/cisc839-merge-time-of-agentic-pull-requests
 cd cisc839-assignment-2
 ```
 
